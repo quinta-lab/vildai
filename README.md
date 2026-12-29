@@ -2,7 +2,7 @@
 
 Vildai is a Mac app for making physical things, such as a table, a lamp or a case, with a coding agent like Claude Code or Codex. You ask for the thing in a chat. The agent writes the design. Vildai turns it into a 3D model, checks the sizes, and can show you how to build it, step by step.
 
-![A patio table with a steel frame and a wooden top, from a real Vildai design](images/table.jpg)
+![The Vildai window: a chat asks for wider slats, and the new coffee table is shown beside it with its parts and sizes](images/chat.png)
 
 Vildai is a free beta. Quinta, an indie lab, makes it. There is more to see at [vildai.dev](https://vildai.dev).
 
@@ -49,26 +49,32 @@ You don't have to turn off any security setting for the rest of your Mac. If a g
 
 ### Start
 
+If you have no agent yet, Vildai shows how to install Claude Code. Copy the command, run it in the Terminal app, and come back to Vildai. It finds the agent by itself and asks you to sign in when you send your first message.
+
 Click **Open a folder** and choose or make a folder for your project. Vildai asks if you trust it, because settings in a folder from someone else can run commands on your Mac. Then choose an agent and send a message. For example: "Design a wall shelf for books, 800 mm wide, from pine boards."
 
 If Vildai doesn't find your agent, open **Settings > Providers**. It shows which agents Vildai found, with a setup guide for each one that is missing.
+
+Git is optional. Vildai uses it to show changes and history. To get it, open **Changes** and click **Install Git…**. This installs Apple's command line tools, and you don't need an Apple account.
 
 ## What it can do
 
 - **Design things.** An agent writes a Design, a text file with sizes, parts, joins and checks. Vildai's own CAD engine builds it and measures it. You get a 3D model, pictures, drawings, a cut list and a materials list. When the agent guesses a size, it can mark the guess and give the reason.
 - **Show how to build it.** A Design with steps has a **Build steps** button. The model comes together one step at a time.
+
+  ![Build steps: step 8 of 9 glues the slats on the rails, with the tools and the parts it needs](images/build-steps.png)
 - **Open 3D files.** Vildai draws STEP, STL, 3MF, OBJ, GLB, glTF and Blender files in the chat. You can turn a model and take it apart.
 - **Talk about one part.** Click a part and choose **Ask about this**, or open a picture, press **Point at an area** and drag a box.
 - **Plan with your own tools.** Put your tools in **My tools**, in the sidebar, and an agent can plan around them.
 - **Run agents side by side.** Each chat is a tab, and you can split the window. You can also edit files, use a terminal and review changes in Git.
 
-Chats with Claude Code, Codex, Cursor, Grok Build, Antigravity, fx, Hermes Agent and Devin have Vildai's design tools from the start. For OpenCode and Pi, first connect the agent in **Settings > Connect assistants**. For omp there is no such connection yet, so it can chat and write files, but it doesn't know Vildai's design tools.
+Chats with Claude Code, Codex, Cursor, Grok Build, Antigravity, fx, Hermes Agent and Devin have Vildai's design tools from the start. OpenCode, Pi and omp use the `vildai` command instead, and can design and build too. To let an agent fill your materials list and change your tools, use Claude Code, Codex, Cursor, OpenCode or Pi, and connect it in **Settings > Connect assistants**.
 
 ## What to expect from a beta
 
 - There are bugs, and things will change. Keep a backup of projects that matter.
 - A check tests only what the Design asks for. Measure, and use your own judgement, before you cut, buy or load anything. Vildai can't tell whether a thing tips over, so fix tall furniture to the wall.
-- An agent can change files and run commands on your Mac, as it can in a terminal. Read what it asks before you allow it.
+- An agent can change files and run commands on your Mac, as it can in a terminal. Read what it asks before you allow it. In **Supervised**, Claude Code, Codex and omp ask before they change files or run commands. Other agents follow their own rules, and Pi never asks. For omp you need a current version: run `omp update`.
 - We have tested OpenCode, Antigravity and Hermes Agent less than the other agents.
 - From Blender files, Vildai reads the most common modifiers. It names the ones that it can't apply, such as a Boolean cut.
 - There is no Vildai app for phones yet, and Vildai can't run agents on another computer yet.
