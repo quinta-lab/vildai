@@ -70,7 +70,7 @@ Chats with Claude Code, Codex, Cursor, Grok Build, Antigravity, fx, Hermes Agent
 - An agent can change files and run commands on your Mac, as it can in a terminal. Read what it asks before you allow it.
 - We have tested OpenCode, Antigravity and Hermes Agent less than the other agents.
 - From Blender files, Vildai reads the most common modifiers. It names the ones that it can't apply, such as a Boolean cut.
-- There is no Vildai app for phones yet, and Vildai can't be set up on a second computer yet, although **Settings > Connections** shows both.
+- There is no Vildai app for phones yet, and Vildai can't use a second computer yet.
 
 ## Updates
 
