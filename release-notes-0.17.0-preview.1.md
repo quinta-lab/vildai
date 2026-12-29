@@ -30,7 +30,7 @@ Please [tell us about problems](https://github.com/quinta-lab/vildai/issues/new/
 
 | File | SHA-256 |
 |---|---|
-| `Vildai_0.17.0-preview.1_aarch64.dmg` | `SHA256_OF_THE_DMG` |
+| `Vildai_0.17.0-preview.1_aarch64.dmg` | `5db6dbd40b87e923a843ec81d261cfd106a44512ad45ecf89c7616e6b339180a` |
 
 To compare, open Terminal and run:
 
