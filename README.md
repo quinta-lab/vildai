@@ -20,7 +20,7 @@ The agent uses the plan or API key that you already have. Vildai is free and doe
 
 ### Download
 
-1. Open the [release page](https://github.com/quinta-lab/vildai/releases) and download the file that ends in `.dmg`.
+1. Open the [release page](https://github.com/quinta-lab/vildai/releases) and download the file that ends in `.dmg`. If Safari asks whether to allow downloads, click **Allow**.
 2. Optional: check that the file is the one we published. Open Terminal and run this command, with the name of your file:
 
    ```sh
@@ -84,6 +84,8 @@ Chats with Claude Code, Codex, Cursor, Grok Build, Antigravity, fx, Hermes Agent
 Vildai looks for a new version when it starts and every four hours. **Settings > General** shows your version and the result.
 
 When there is a new version, an **Update to** button appears in the sidebar and in **Settings > General**. Click it. Vildai downloads the new version, checks that it comes from us, installs it and opens again. You don't have to repeat the steps for the first start.
+
+If another person installed Vildai on this Mac, or you are not an administrator, macOS asks for the name and password of an administrator. That window has the title **osascript** and says "Vildai needs an administrator to install its update."
 
 You can also install a new version by hand:
 
