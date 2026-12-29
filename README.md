@@ -1,16 +1,17 @@
 # Vildai
 
-Vildai is a Mac app for making physical things, such as a table, a lamp or a case, with a coding agent like Claude Code or Codex. You ask for the thing in a chat. The agent writes the design, Vildai builds it as a 3D model and checks it, and then it shows you the build step by step.
+Vildai is a Mac app for making physical things, such as a table, a lamp or a case, with a coding agent like Claude Code or Codex. You ask for the thing in a chat. The agent writes the design. Vildai turns it into a 3D model, checks the sizes, and can show you how to build it, step by step.
 
-![A patio table with a steel frame and a wooden top, drawn by Vildai's website from a real design](images/table.jpg)
+![A patio table with a steel frame and a wooden top, from a real Vildai design](images/table.jpg)
 
 Vildai is a free beta. Quinta, an indie lab, makes it. There is more to see at [vildai.dev](https://vildai.dev).
 
-This repository has the download, the release notes and the issue list. Vildai's source is not here yet. It comes later.
+Here you find the [download and the release notes](https://github.com/quinta-lab/vildai/releases), and the [issue list](https://github.com/quinta-lab/vildai/issues). Vildai's source is not here yet. It comes later.
 
 ## What you need
 
 - A Mac with Apple silicon (M1 or later). There is no version for Intel Macs, Windows or Linux.
+- macOS 15 or later. Vildai may open on an older macOS, but we haven't tested that.
 - At least one coding agent from this list, installed and signed in: [Claude Code](https://claude.com/product/claude-code), [Codex](https://developers.openai.com/codex/cli), [Cursor CLI](https://cursor.com/cli), [Grok Build](https://docs.x.ai/build/overview), [OpenCode](https://opencode.ai), [Antigravity](https://antigravity.google/docs/cli-install), [Pi](https://pi.dev/), [omp](https://omp.sh), [fx](https://fx.sh), [Hermes Agent](https://github.com/NousResearch/hermes-agent) or [Devin CLI](https://docs.devin.ai/cli).
 
 The agent uses the plan or API key that you already have. Vildai is free and does not sell tokens.
@@ -27,7 +28,7 @@ The agent uses the plan or API key that you already have. Vildai is free and doe
    ```
 
    Compare the result with the SHA-256 in the release notes. If they differ, delete the file.
-3. Open the `.dmg` file and drag Vildai to the Applications folder.
+3. Open the `.dmg` file and drag Vildai to the Applications folder. Then eject the Vildai disk. Always open Vildai from Applications, or it can't update itself.
 
 ### Open it for the first time
 
@@ -48,20 +49,20 @@ You don't have to turn off any security setting for the rest of your Mac. If a g
 
 ### Start
 
-Open a project folder, choose an agent and send a message. For example: "Design a wall shelf for books, 800 mm wide, from pine boards."
+Click **Open a folder** and choose or make a folder for your project. Vildai asks if you trust it, because settings in a folder from someone else can run commands on your Mac. Then choose an agent and send a message. For example: "Design a wall shelf for books, 800 mm wide, from pine boards."
 
-If Vildai doesn't find your agent, look at **Settings > Providers**.
+If Vildai doesn't find your agent, open **Settings > Providers**. It shows which agents Vildai found, with a setup guide for each one that is missing.
 
 ## What it can do
 
 - **Design things.** An agent writes a Design, a text file with sizes, parts, joins and checks. Vildai's own CAD engine builds it and measures it. You get a 3D model, pictures, drawings, a cut list and a materials list. When the agent guesses a size, it can mark the guess and give the reason.
 - **Show how to build it.** A Design with steps has a **Build steps** button. The model comes together one step at a time.
 - **Open 3D files.** Vildai draws STEP, STL, 3MF, OBJ, GLB, glTF and Blender files in the chat. You can turn a model and take it apart.
-- **Talk about one part.** Click a part and choose **Ask about this**, or point at an area of a picture.
-- **Plan with your own tools.** Put your tools in **My tools**, and an agent can plan around them.
+- **Talk about one part.** Click a part and choose **Ask about this**, or open a picture, press **Point at an area** and drag a box.
+- **Plan with your own tools.** Put your tools in **My tools**, in the sidebar, and an agent can plan around them.
 - **Run agents side by side.** Each chat is a tab, and you can split the window. You can also edit files, use a terminal and review changes in Git.
 
-Chats with Claude Code, Codex, Cursor, Grok Build, Antigravity, fx, Hermes Agent and Devin have Vildai's design tools from the start. For OpenCode and Pi, first connect the agent in **Settings > Connect assistants**. For omp there is no such connection yet.
+Chats with Claude Code, Codex, Cursor, Grok Build, Antigravity, fx, Hermes Agent and Devin have Vildai's design tools from the start. For OpenCode and Pi, first connect the agent in **Settings > Connect assistants**. For omp there is no such connection yet, so it can chat and write files, but it doesn't know Vildai's design tools.
 
 ## What to expect from a beta
 
@@ -70,13 +71,13 @@ Chats with Claude Code, Codex, Cursor, Grok Build, Antigravity, fx, Hermes Agent
 - An agent can change files and run commands on your Mac, as it can in a terminal. Read what it asks before you allow it.
 - We have tested OpenCode, Antigravity and Hermes Agent less than the other agents.
 - From Blender files, Vildai reads the most common modifiers. It names the ones that it can't apply, such as a Boolean cut.
-- There is no Vildai app for phones yet, and Vildai can't use a second computer yet.
+- There is no Vildai app for phones yet, and Vildai can't run agents on another computer yet.
 
 ## Updates
 
 Vildai looks for a new version when it starts and every four hours. **Settings > General** shows your version and the result.
 
-When there is one, an **Update to** button appears in the sidebar and in **Settings > General**. Click it. Vildai downloads the new version, checks its signature, installs it and opens again. You don't have to repeat the steps for the first start.
+When there is a new version, an **Update to** button appears in the sidebar and in **Settings > General**. Click it. Vildai downloads the new version, checks that it comes from us, installs it and opens again. You don't have to repeat the steps for the first start.
 
 You can also install a new version by hand:
 
@@ -120,7 +121,7 @@ If you used **Settings > Connect assistants**, disconnect first. Connect adds th
 1. In **Settings > Connect assistants**, click **Disconnect** for each assistant.
 2. On the same page, under **vildai command**, click **Remove**.
 3. Quit Vildai and move it from the Applications folder to the Trash.
-4. To delete your chats, notes and settings too, delete these too. You can't undo this after you empty the Trash.
+4. To delete your chats, notes, tools, settings and tokens, delete these. The Library folder is hidden: in Finder, choose **Go > Go to Folder** and paste the path. You can't undo this after you empty the Trash.
    - `~/Library/Application Support/com.vildai.desktop/`
    - `~/Library/Logs/Vildai/`
    - `~/Library/Caches/ai.vildai.app/`, if it is there
