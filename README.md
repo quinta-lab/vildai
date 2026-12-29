@@ -66,7 +66,7 @@ Chats with Claude Code, Codex, Cursor, Grok Build, Antigravity, fx, Hermes Agent
 ## What to expect from a beta
 
 - There are bugs, and things will change. Keep a backup of projects that matter.
-- A check tests only what the Design asks for. Measure, and use your own judgement, before you cut, buy or load anything.
+- A check tests only what the Design asks for. Measure, and use your own judgement, before you cut, buy or load anything. Vildai can't tell whether a thing tips over, so fix tall furniture to the wall.
 - An agent can change files and run commands on your Mac, as it can in a terminal. Read what it asks before you allow it.
 - We have tested OpenCode, Antigravity and Hermes Agent less than the other agents.
 - From Blender files, Vildai reads the most common modifiers. It names the ones that it can't apply, such as a Boolean cut.
