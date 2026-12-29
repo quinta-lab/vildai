@@ -37,12 +37,12 @@ macOS blocks the first start, because Apple has not checked this app. That check
 
 These steps are for macOS 15 and later:
 
-1. Open Vildai from the Applications folder. When macOS says that it can't check the app, click **Done**. Don't click **Move to Trash**.
+1. Open Vildai from the Applications folder. macOS says **"Vildai" Not Opened**. Click **Done**. Don't click the blue **Move to Trash** button.
 2. Choose Apple menu > **System Settings**, then click **Privacy & Security** in the sidebar.
 3. Scroll down to **Security**. Next to the message about Vildai, click **Open Anyway**. The button is there for about an hour after you try to open the app.
-4. Confirm that you want to open Vildai. If macOS asks for your login password, enter it.
+4. A second window asks **Open "Vildai"?** Click **Open Anyway** again, not **Done**. Then enter the name and password of an administrator of this Mac.
 
-After that, Vildai opens like any other app. On a Mac that your work or school manages, **Open Anyway** may be missing.
+After that, Vildai opens like any other app. If your Mac allows only apps from the App Store, the first window has other words and an **OK** button. The next steps are the same. On a Mac that your work or school manages, **Open Anyway** may be missing.
 
 You don't have to turn off any security setting for the rest of your Mac. If a guide tells you to do that for Vildai, it is not from us.
 
@@ -76,13 +76,17 @@ Chats with Claude Code, Codex, Cursor, Grok Build, Antigravity, fx, Hermes Agent
 
 Vildai looks for a new version when it starts and every four hours. **Settings > General** shows your version and the result.
 
-To update this beta, install the new version by hand:
+When there is one, an **Update to** button appears in the sidebar and in **Settings > General**. Click it. Vildai downloads the new version, checks its signature, installs it and opens again. You don't have to repeat the steps for the first start.
+
+You can also install a new version by hand:
 
 1. Quit Vildai.
 2. Download the new `.dmg` from the [release page](https://github.com/quinta-lab/vildai/releases).
-3. Drag the new Vildai to the Applications folder and replace the old one.
+3. Drag the new Vildai to the Applications folder and click **Replace**.
 
-Your chats, settings and projects stay. macOS may block the first start of the new version too. The steps are the same.
+macOS then blocks the first start again, and the steps are the same.
+
+Your chats, settings and projects stay. After every update, macOS may ask again for access to your folders.
 
 ## Privacy
 
@@ -116,10 +120,11 @@ If you used **Settings > Connect assistants**, disconnect first. Connect adds th
 1. In **Settings > Connect assistants**, click **Disconnect** for each assistant.
 2. On the same page, under **vildai command**, click **Remove**.
 3. Quit Vildai and move it from the Applications folder to the Trash.
-4. To delete your chats, notes and settings too, delete these folders. You can't undo this after you empty the Trash.
+4. To delete your chats, notes and settings too, delete these too. You can't undo this after you empty the Trash.
    - `~/Library/Application Support/com.vildai.desktop/`
    - `~/Library/Logs/Vildai/`
    - `~/Library/Caches/ai.vildai.app/`, if it is there
+   - `~/Library/Preferences/ai.vildai.app.plist`
 
 Your projects stay where they are.
 

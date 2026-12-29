@@ -21,7 +21,7 @@ This is the first public beta of Vildai, a Mac app for making physical things wi
 
 - A check tests only what the Design asks for. Measure before you cut or buy.
 - We have tested OpenCode, Antigravity and Hermes Agent less than the other agents.
-- Install the next version by hand from the release page. Your chats, settings and projects stay.
+- Vildai finds new versions by itself and shows an **Update to** button. Your chats, settings and projects stay.
 - There is no Vildai app for phones yet, and Vildai can't be set up on a second computer yet, although **Settings > Connections** shows both.
 
 Please [tell us about problems](https://github.com/quinta-lab/vildai/issues/new/choose). Issues are public, so leave out private data.
