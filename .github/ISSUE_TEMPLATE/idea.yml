@@ -1,0 +1,30 @@
+name: Idea
+description: Something you want Vildai to do
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Everyone can read this issue. Leave out private data.
+
+  - type: textarea
+    id: make
+    attributes:
+      label: What do you want to make or do?
+      description: Tell us about the real thing or the real job. It helps more than a list of functions.
+    validations:
+      required: true
+
+  - type: textarea
+    id: now
+    attributes:
+      label: How do you do it now?
+      description: Say what is slow, hard or missing.
+    validations:
+      required: true
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should Vildai do?
+      description: Leave this empty if you don't know yet.

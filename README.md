@@ -1,0 +1,160 @@
+# Vildai
+
+Vildai is a Mac app for making physical things, such as a table, a lamp or a case, with a coding agent like Claude Code or Codex. You ask for the thing in a chat. The agent writes the design, Vildai builds it as a 3D model and checks it, and then it shows you the build step by step.
+
+![A patio table with a steel frame and a wooden top, drawn by Vildai's website from a real design](images/table.jpg)
+
+Vildai is a free beta. Quinta, an indie lab, makes it. There is more to see at [vildai.dev](https://vildai.dev).
+
+This repository has the download, the release notes and the issue list. Vildai's source is not here yet. It comes later.
+
+## What you need
+
+- A Mac with Apple silicon (M1 or later). There is no version for Intel Macs, Windows or Linux.
+- At least one coding agent from this list, installed and signed in: [Claude Code](https://claude.com/product/claude-code), [Codex](https://developers.openai.com/codex/cli), [Cursor CLI](https://cursor.com/cli), [Grok Build](https://docs.x.ai/build/overview), [OpenCode](https://opencode.ai), [Antigravity](https://antigravity.google/docs/cli-install), [Pi](https://pi.dev/), [omp](https://omp.sh), [fx](https://fx.sh), [Hermes Agent](https://github.com/NousResearch/hermes-agent) or [Devin CLI](https://docs.devin.ai/cli).
+
+The agent uses the plan or API key that you already have. Vildai is free and does not sell tokens.
+
+## Install
+
+### Download
+
+1. Open the [release page](https://github.com/quinta-lab/vildai/releases) and download the file that ends in `.dmg`.
+2. Optional: check that the file is the one we published. Open Terminal and run this command, with the name of your file:
+
+   ```sh
+   shasum -a 256 ~/Downloads/Vildai_0.17.0-preview.1_aarch64.dmg
+   ```
+
+   Compare the result with the SHA-256 in the release notes. If they differ, delete the file.
+3. Open the `.dmg` file and drag Vildai to the Applications folder.
+
+### Open it for the first time
+
+macOS blocks the first start, because Apple has not checked this app. That check is called notarization, and it needs an Apple developer account, which we don't have yet.
+
+[Apple warns](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac) that opening an app this way is the most common way that a Mac gets malware. Do it only if you downloaded Vildai from the release page above and you trust us. You can also wait for a version that Apple has checked.
+
+These steps are for macOS 15 and later:
+
+1. Open Vildai from the Applications folder. When macOS says that it can't check the app, click **Done**. Don't click **Move to Trash**.
+2. Choose Apple menu > **System Settings**, then click **Privacy & Security** in the sidebar.
+3. Scroll down to **Security**. Next to the message about Vildai, click **Open Anyway**. The button is there for about an hour after you try to open the app.
+4. Confirm that you want to open Vildai. If macOS asks for your login password, enter it.
+
+After that, Vildai opens like any other app. On a Mac that your work or school manages, **Open Anyway** may be missing.
+
+You don't have to turn off any security setting for the rest of your Mac. If a guide tells you to do that for Vildai, it is not from us.
+
+### Start
+
+Open a project folder, choose an agent and send a message. For example: "Design a wall shelf for books, 800 mm wide, from pine boards."
+
+If Vildai doesn't find your agent, look at **Settings > Providers**.
+
+## What it can do
+
+- **Design things.** An agent writes a Design, a text file with sizes, parts, joins and checks. Vildai's own CAD engine builds it and measures it. You get a 3D model, pictures, drawings, a cut list and a materials list. When the agent guesses a size, it can mark the guess and give the reason.
+- **Show how to build it.** A Design with steps has a **Build steps** button. The model comes together one step at a time.
+- **Open 3D files.** Vildai draws STEP, STL, 3MF, OBJ, GLB, glTF and Blender files in the chat. You can turn a model and take it apart.
+- **Talk about one part.** Click a part and choose **Ask about this**, or point at an area of a picture.
+- **Plan with your own tools.** Put your tools in **My tools**, and an agent can plan around them.
+- **Run agents side by side.** Each chat is a tab, and you can split the window. You can also edit files, use a terminal and review changes in Git.
+
+Chats with Claude Code, Codex, Cursor, Grok Build, Antigravity, fx, Hermes Agent and Devin have Vildai's design tools from the start. For OpenCode and Pi, first connect the agent in **Settings > Connect assistants**. For omp there is no such connection yet.
+
+## What to expect from a beta
+
+- There are bugs, and things will change. Keep a backup of projects that matter.
+- A check tests only what the Design asks for. Measure, and use your own judgement, before you cut, buy or load anything.
+- An agent can change files and run commands on your Mac, as it can in a terminal. Read what it asks before you allow it.
+- We have tested OpenCode, Antigravity and Hermes Agent less than the other agents.
+- From Blender files, Vildai reads the most common modifiers. It names the ones that it can't apply, such as a Boolean cut.
+- There is no Vildai app for phones yet, and Vildai can't be set up on a second computer yet, although **Settings > Connections** shows both.
+
+## Updates
+
+Vildai looks for a new version when it starts and every four hours. **Settings > General** shows your version and the result.
+
+To update this beta, install the new version by hand:
+
+1. Quit Vildai.
+2. Download the new `.dmg` from the [release page](https://github.com/quinta-lab/vildai/releases).
+3. Drag the new Vildai to the Applications folder and replace the old one.
+
+Your chats, settings and projects stay. macOS may block the first start of the new version too. The steps are the same.
+
+## Privacy
+
+Vildai has no analytics, sends no crash reports and has no accounts of its own. Your chats, notes and tool list are on your Mac. The app connects to these services:
+
+| Who | When | What for |
+|---|---|---|
+| The company behind your agent | When you use the agent | The agent runs on your Mac and sends your messages, and the files it reads, to its own service. The rules of that service apply. Vildai also uses the agent for small jobs, such as chat titles. |
+| Anthropic, OpenAI, OpenCode, Devin | While the app is open, for the agents you use | To show how much of your plan is left. Vildai uses the sign-in that the agent has saved on your Mac. |
+| npm (`registry.npmjs.org`) | When the app starts | To see if there is a new version of Claude Code, Codex, OpenCode or Pi, if you have them. |
+| GitHub | After you open the Inbox, use an automation that needs it, or link a chat to an issue or a pull request | To show issues and pull requests, and what is new in them. Vildai asks through the GitHub CLI (`gh`), with your sign-in. It also loads profile pictures. |
+| GitLab, Linear, Jira, Azure DevOps | Only after you connect one | To show your issues and pull requests. |
+| `vildai.dev` | When the app starts and every four hours | To look for a new version of Vildai. The request has no name or ID in it. Like any website, the server sees your IP address. |
+
+MCP servers that you add to an agent have connections of their own.
+
+The tokens for GitLab, Linear, Jira and Azure DevOps are in files in Vildai's data folder that only your macOS user can read. They are not in the Keychain. **Disconnect** deletes the token.
+
+## Where your data is
+
+| What | Where |
+|---|---|
+| Your projects and Designs | In your own project folders |
+| Chats, notes, tools, settings, tokens | `~/Library/Application Support/com.vildai.desktop/` |
+| Log | `~/Library/Logs/Vildai/` |
+
+## Remove Vildai
+
+If you used **Settings > Connect assistants**, disconnect first. Connect adds things to your agents that stay when you delete the app.
+
+1. In **Settings > Connect assistants**, click **Disconnect** for each assistant.
+2. On the same page, under **vildai command**, click **Remove**.
+3. Quit Vildai and move it from the Applications folder to the Trash.
+4. To delete your chats, notes and settings too, delete these folders. You can't undo this after you empty the Trash.
+   - `~/Library/Application Support/com.vildai.desktop/`
+   - `~/Library/Logs/Vildai/`
+   - `~/Library/Caches/ai.vildai.app/`, if it is there
+
+Your projects stay where they are.
+
+<details>
+<summary>What Connect adds, and how to remove it by hand</summary>
+
+If you have already deleted the app, remove these yourself.
+
+- The `vildai` command: a link at `~/.local/bin/vildai`.
+- A folder named `vildai` with a skill, in the folder of each agent that you connected:
+
+  | Agent | Skill | Entry that runs when a session starts |
+  |---|---|---|
+  | Claude Code | `~/.claude/skills/vildai/` | `SessionStart` in `~/.claude/settings.json` |
+  | Codex | `~/.codex/skills/vildai/` | `SessionStart` in `~/.codex/hooks.json` |
+  | Cursor | `~/.cursor/skills/vildai/` | `sessionStart` in `~/.cursor/hooks.json` |
+  | OpenCode | `~/.config/opencode/skills/vildai/` | None |
+  | Pi | `~/.pi/agent/skills/vildai/` | None |
+
+In the settings files, delete only the entry with the text `skill session-start --agent`. The other entries are not from Vildai. An entry that you leave behind does nothing once the command is gone.
+
+If you moved an agent's settings folder, for example with `CLAUDE_CONFIG_DIR` or `CODEX_HOME`, look there instead.
+
+</details>
+
+## Report a problem
+
+[Open an issue](https://github.com/quinta-lab/vildai/issues/new/choose). Issues are public, so leave out tokens, private file names and anything else that you don't want others to read.
+
+For a security problem, don't open an issue. Follow [SECURITY.md](SECURITY.md).
+
+## Thanks and licence
+
+Vildai is a fork of [MonoCode](https://github.com/hardbeat920/monocode) by Nick (hardbeat920). Thank you to Nick and to everyone who contributed to MonoCode.
+
+The licence is [MIT](LICENSE). [NOTICE](NOTICE) lists the other software in the app.
+
+Vildai is not affiliated with, endorsed by or sponsored by the makers of the agents that it runs. Their names and logos are trademarks of their owners.

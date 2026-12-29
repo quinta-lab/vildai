@@ -1,0 +1,83 @@
+name: Problem
+description: Something in Vildai doesn't work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Everyone can read this issue. Leave out tokens, passwords, private file names and private projects. Look at each screenshot before you add it.
+
+        For a security problem, use the private report instead. The link is on the page before this one.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Say what you expected, and what you got.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see it too?
+      description: List the steps, starting from an open Vildai window. If it happened only once, say so.
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version of Vildai
+      description: You find it in Settings > General.
+      placeholder: 0.17.0-preview.1
+    validations:
+      required: true
+
+  - type: input
+    id: macos
+    attributes:
+      label: Version of macOS
+      description: You find it in Apple menu > About This Mac.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Agent
+      description: Which agent did you use in the chat?
+      options:
+        - No agent, or not sure
+        - Claude Code
+        - Codex
+        - Cursor
+        - Grok Build
+        - OpenCode
+        - Antigravity
+        - Pi
+        - omp
+        - fx
+        - Hermes Agent
+        - Devin
+        - More than one
+    validations:
+      required: true
+
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else?
+      description: Add a screenshot, or a 3D file or Design that shows the problem, if you may share it.
+
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Before you send
+      options:
+        - label: I left out private data.
+          required: true
